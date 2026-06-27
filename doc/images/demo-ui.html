@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc Screenshot Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f6f8fa;
+      color: #24292f;
+    }
+    .scene {
+      width: 960px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      margin: 16px;
+    }
+    .scene-title {
+      font-size: 12px;
+      color: #57606a;
+      margin-bottom: 12px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      background: #24292f;
+      border-radius: 8px;
+      width: fit-content;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    }
+    .toolbar button {
+      border: none;
+      background: #30363d;
+      color: #f0f6fc;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: default;
+    }
+    .toolbar button.active { background: #0969da; }
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      min-height: 420px;
+    }
+    .toc {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .toc h4 { margin: 0 0 8px; font-size: 13px; }
+    .toc ul { margin: 0; padding-left: 18px; line-height: 1.8; }
+    .content {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 20px 24px;
+      background: #fff;
+    }
+    .content h1 { font-size: 24px; margin-top: 0; }
+    .content h2 { font-size: 18px; border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+    .content pre {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 12px;
+      overflow: auto;
+      font-size: 12px;
+    }
+    .mermaid-box {
+      border: 1px dashed #0969da;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      color: #0969da;
+      background: #eef6ff;
+    }
+    .modal-overlay {
+      background: rgba(27,31,36,.45);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #d0d7de;
+      max-width: 720px;
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid #d0d7de;
+      background: #f6f8fa;
+    }
+    .modal-body { padding: 16px 18px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      border-bottom: 1px solid #d0d7de;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #f6f8fa; }
+    .fixed-label {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ddf4ff;
+      color: #0969da;
+      font-size: 12px;
+    }
+    .toggle-btn {
+      border: 1px solid #d0d7de;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .extensions {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 16px;
+      max-width: 640px;
+    }
+    .ext-card {
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .ext-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+    }
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .switch-track {
+      width: 36px;
+      height: 20px;
+      background: #2da44e;
+      border-radius: 999px;
+      position: relative;
+    }
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+    }
+    .edit-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 260px;
+    }
+    .edit-pane {
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #f6f8fa;
+    }
+    .edit-pane.preview { background: #fff; border-left: 1px solid #d0d7de; }
+  </style>
+</head>
+<body>
+
+  <div id="scene-toolbar" class="scene">
+    <div class="scene-title">toolbar</div>
+    <div class="toolbar">
+      <button title="検索">🔍</button>
+      <button title="テーマ">🎨</button>
+      <button title="印刷">🖨️</button>
+      <button title="文字縮小">A-</button>
+      <button title="文字拡大">A+</button>
+      <button title="編集" class="active">✎</button>
+      <button title="保存">💾</button>
+      <button title="ソース">&lt;/&gt;</button>
+      <button title="自動リロード">🔄</button>
+      <button title="エクスポート">📤</button>
+      <button title="設定">⚙️</button>
+      <button title="閉じる">✕</button>
+    </div>
+  </div>
+
+  <div id="scene-viewer" class="scene">
+    <div class="scene-title">viewer</div>
+    <div class="toolbar" style="margin-bottom: 12px;">
+      <button>🔍</button><button>🎨</button><button>🖨️</button><button>A-</button><button>A+</button>
+      <button>✎</button><button>💾</button><button>&lt;/&gt;</button><button>🔄</button><button>📤</button><button>⚙️</button><button>✕</button>
+    </div>
+    <div class="layout">
+      <aside class="toc">
+        <h4>目次</h4>
+        <ul>
+          <li>はじめに</li>
+          <li>機能一覧
+            <ul>
+              <li>Mermaid図表</li>
+              <li>検索</li>
+            </ul>
+          </li>
+          <li>ショートカット</li>
+        </ul>
+      </aside>
+      <main class="content">
+        <h1>サンプルドキュメント</h1>
+        <p>Markdown Viewer with Mermaid で表示されたページの例です。</p>
+        <h2>Mermaid図表</h2>
+        <div class="mermaid-box">flowchart LR ... (クリックで拡大)</div>
+        <h2>コードブロック</h2>
+        <pre>function hello() {
+  console.log('Hello');
+}</pre>
+      </main>
+    </div>
+  </div>
+
+  <div id="scene-settings" class="scene">
+    <div class="scene-title">settings</div>
+    <div class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <strong>設定</strong>
+          <span>×</span>
+        </div>
+        <div class="modal-body">
+          <h4 style="margin-top:0;">ツールバーボタン</h4>
+          <p style="font-size:13px;color:#57606a;">上から順にツールバー左方向の表示順になります。</p>
+          <table>
+            <thead>
+              <tr><th></th><th>アイコン</th><th>表示</th><th>説明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>⋮⋮</td><td>🔍</td><td><button class="toggle-btn">非表示</button></td><td>検索 (Ctrl+F)</td></tr>
+              <tr><td>⋮⋮</td><td>✎</td><td><button class="toggle-btn">非表示</button></td><td>編集モード切替 (Ctrl+E)</td></tr>
+              <tr><td>⋮⋮</td><td>⚙️</td><td><span class="fixed-label">常時表示</span></td><td>設定 (Ctrl+,)</td></tr>
+              <tr><td>⋮⋮</td><td>✕</td><td><span class="fixed-label">常時表示</span></td><td>ツールバーを隠す (F11)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="scene-setup" class="scene">
+    <div class="scene-title">setup</div>
+    <div class="extensions">
+      <div style="font-size:14px;color:#57606a;margin-bottom:12px;">chrome://extensions/</div>
+      <div class="ext-card">
+        <div class="ext-icon">📝</div>
+        <div>
+          <strong>Markdown Viewer with Mermaid</strong>
+          <div style="font-size:13px;color:#57606a;margin-top:4px;">Enhanced Markdown viewer with TOC, themes, search, and Mermaid diagram support</div>
+          <div class="switch">
+            <span>ファイルのURLへのアクセスを許可する</span>
+            <span class="switch-track"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="scene-edit" class="scene">
+    <div class="scene-title">edit-mode</div>
+    <div class="edit-layout">
+      <div class="edit-pane"># 編集モード
+- 左: Markdownソース
+- 右: リアルタイムプレビュー
+
+```mermaid
+flowchart LR
+  A["編集"] --> B["プレビュー"]
+```</div>
+      <div class="edit-pane preview">
+        <h1 style="margin-top:0;font-size:18px;">編集モード</h1>
+        <ul style="padding-left:18px;font-size:13px;">
+          <li>左: Markdownソース</li>
+          <li>右: リアルタイムプレビュー</li>
+        </ul>
+        <div class="mermaid-box" style="margin-top:12px;font-size:12px;">Mermaid preview</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

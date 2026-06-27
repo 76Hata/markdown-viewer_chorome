@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# AI / agent config (must not be published)
+.claude/
+.cursor/
+.codex/
+AGENTS.md
+CLAUDE.md
+
+# Build outputs
+dist/
+build/
+out/
+release/
+chrome-extension.zip
+chrome-extension.tar.gz
+web-ext-artifacts/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test artifacts
+coverage/
+test-results/
+
+# Cache
+.eslintcache
+.cache/
+
+# Internal docs (never publish)
+doc/guides/CLAUDE.md
+doc/reports/
+doc/google-store-check-report_0802.md
+doc/API設計書.md
+analysis-reports/
+archive/
+after_doc/
+agents/
+
+# Temp / debug
+temp_end.js
+exclude.txt
+*-test.md
+*-debug.md

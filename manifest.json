@@ -1,0 +1,91 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Viewer with Mermaid",
+  "version": "1.1.0",
+  "description": "Enhanced Markdown viewer with TOC, themes, search, and Mermaid diagram support",
+  "icons": {
+    "16": "icons/mdvier-icon_16.png",
+    "48": "icons/mdvier-icon_48.png",
+    "128": "icons/mdvier-icon_128.png"
+  },
+  "permissions": ["storage", "notifications", "contextMenus", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Markdown Viewer with Mermaid",
+    "default_icon": {
+      "16": "icons/mdvier-icon_16.png",
+      "32": "icons/mdvier-icon_48.png",
+      "48": "icons/mdvier-icon_48.png",
+      "128": "icons/mdvier-icon_128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "file:///*/*.md",
+    "file:///*/*.mkd",
+    "file:///*/*.mdx",
+    "file:///*/*.markdown",
+    "http://*/*.md",
+    "http://*/*.mkd",
+    "http://*/*.mdx",
+    "http://*/*.markdown",
+    "https://*/*.md",
+    "https://*/*.mkd",
+    "https://*/*.mdx",
+    "https://*/*.markdown"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///*/*.md",
+        "file:///*/*.mkd",
+        "file:///*/*.mdx",
+        "file:///*/*.markdown",
+        "file://*/*.md",
+        "file://*/*.mkd",
+        "file://*/*.mdx",
+        "file://*/*.markdown",
+        "http://*/*.md",
+        "http://*/*.mkd",
+        "http://*/*.mdx",
+        "http://*/*.markdown",
+        "https://*/*.md",
+        "https://*/*.mkd",
+        "https://*/*.mdx",
+        "https://*/*.markdown"
+      ],
+      "js": [
+        "lib/marked.min.js",
+        "lib/mermaid.min.js",
+        "js/constants.js",
+        "js/toolbar-config.js",
+        "js/toc-generator.js",
+        "js/theme-manager.js",
+        "js/search-engine.js",
+        "js/task-list.js",
+        "js/toolbar.js",
+        "js/image-lightbox.js",
+        "js/mermaid-lightbox.js",
+        "js/back-to-top.js",
+        "js/heading-anchors.js",
+        "js/syntax-highlighter.js",
+        "content.js"
+      ],
+      "css": ["css/main.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["js/*.js", "css/*.css", "lib/*.js", "icons/*.png"],
+      "matches": ["file:///*", "http://*/*", "https://*/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self';",
+    "content_scripts": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; worker-src 'self';"
+  }
+}
