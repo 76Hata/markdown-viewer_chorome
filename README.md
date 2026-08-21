@@ -1,5 +1,7 @@
 # Markdown Viewer with Mermaid - Chrome Extension
 
+[Chrome web store](https://chromewebstore.google.com/detail/apalfgcfgipkeohbfmjicghlpapncgbj?utm_source=item-share-cb)
+
 **Markdown Viewer with Mermaid**は、Chromeブラウザで Markdownファイル（.md / .mkd / .mdx / .markdown）を美しく表示するための高機能な拡張機能です。
 
 Mermaid図表の動的レンダリング、自動生成される階層目次、リアルタイム全文検索、カスタマイズ可能なテーマ、PDF/HTMLエクスポートなど、開発者やドキュメント作成者のワークフローを効率化する豊富な機能を搭載しています。
